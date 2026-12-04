@@ -56,11 +56,7 @@
     		<p>Thank you for visiting!</p>
 		<p>Select an upcoming event date to see which volunteer roles still need to be filled...</p>
 
-		<select id="eventDate">
-    			<option>14 Dec 2026</option>
-    			<option>21 Dec 2026</option>
-    			<option>28 Dec 2026</option>
-		</select>
+		<select id="eventDate"></select>
 
 		<div id="rolesArea">
 
@@ -83,7 +79,7 @@
 		</div>
 
 		<footer>
-        		<p id="lastUpdated">Loading roster...</p>
+        		<p id="lastUpdated">Loading roster information...</p>
 
 			<p>
         			Any questions, please email
@@ -104,6 +100,20 @@
 
         				const firstLine = text.split("\n")[0];
         				const firstCell = firstLine.split(",")[0];
+
+					const cells = firstLine.split(",");
+					const dropdown =
+    						document.getElementById("eventDate");
+
+					for (let i = 1; i < cells.length; i++) {
+
+    						const option =
+        						document.createElement("option");
+
+    						option.textContent = cells[i];
+
+    						dropdown.appendChild(option);
+					}
 
         				document.getElementById("lastUpdated").textContent =
             					firstCell;
