@@ -95,9 +95,13 @@
 
 			function updateRoles() {
 
-				console.log(
-        				document.getElementById("eventDate").value
-    				);
+				const selectedDate =
+        				document.getElementById("eventDate").value;
+
+    				const column =
+        				rotaData[0].indexOf(selectedDate);
+
+    				console.log(column);
 
 			}
 
