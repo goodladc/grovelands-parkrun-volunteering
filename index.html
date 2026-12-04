@@ -116,13 +116,29 @@
 
 				for (let i = 0; i < ROLES.length; i++) {
 
-    					output += ROLES[i].name + "<br>";
+    					let count = 0;
+
+    					for (let row = 1; row < rotaData.length; row++) {
+
+        					if (rotaData[row][0] === ROLES[i].name) {
+
+            						if (rotaData[row][column].trim() !== "") {
+
+                						count++;
+
+            						}
+
+        					}
+
+    					}
+
+    					output += ROLES[i].name + ": " + count + "<br>";
 
 				}
 
 				document.getElementById("rolesArea").innerHTML =
     					output;
-			
+		
 			}
 
 			fetch("data/rota.csv")
