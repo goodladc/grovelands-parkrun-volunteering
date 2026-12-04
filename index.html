@@ -133,6 +133,14 @@
 					const dropdown =
     						document.getElementById("eventDate");
 
+					const option =
+    						document.createElement("option");
+
+					option.textContent = "Select an event";
+					option.value = "";
+
+					dropdown.appendChild(option);
+
 					for (let i = 1; i < cells.length; i++) {
 
     						const option =
