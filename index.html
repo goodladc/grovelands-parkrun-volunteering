@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+    		
+		<title>Volunteering at Grovelands parkrun</title>
+		
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		
+		<style>
+
+        		body {
+            			text-align: center;
+            			font-family: "Trebuchet MS", sans-serif;
+        		}
+
+			button {
+    				display: block;
+				width: 90%;
+				max-width: 300px;
+    				font-size: 20px;
+    				padding: 10px;
+    				margin: 5px auto;
+			}
+
+			button.selected {
+    				background-color: #b8e6b8;
+			}
+			
+			select {
+				font-size: 24px;
+				width: 90%;
+				max-width: 300px;
+			}
+
+			footer {
+				font-size: 12px;
+			}
+
+			button,
+			footer,
+			select {
+    				font-family: inherit; text-align: center;
+			}
+
+    		</style>
+
+	</head>
+
+	<body>
+
+		<img src="data/header_logo.png" alt="Volunteer Roster Checker">
+
+		<p style="font-size: 24px;"><strong>Volunteering at Grovelands parkrun</strong></p>
+
+    		<p>Thank you for visiting!</p>
+		<p>Select an upcoming event date to see which volunteer roles still need to be filled...</p>
+
+		<select id="eventDate">
+    			<option>14 Dec 2026</option>
+    			<option>21 Dec 2026</option>
+    			<option>28 Dec 2026</option>
+		</select>
+
+		<div id="rolesArea">
+
+    			<p>Please select your preference(s):</p>
+
+    			<button onclick="toggleButton(this)">Marshal</button>
+
+    			<button onclick="toggleButton(this)">Tail Walker</button>
+    			
+			<button onclick="toggleButton(this)">parkwalker</button>
+
+    			<button onclick="toggleButton(this)">Post-event Close Down</button>
+
+		</div>
+
+		<div id="submitArea">
+
+    			<button style="width: 150px; margin-top: 15px;"><strong>SUBMIT</strong></button>
+
+		</div>
+
+		<footer>
+        		<p id="lastUpdated">Loading roster...</p>
+
+			<p>
+        			Any questions, please email
+        			<a href="mailto:grovelands@parkrun.com">grovelands@parkrun.com</a>
+			</p>
+
+    		</footer>
+
+		<script>
+
+			function toggleButton(button) {
+    				button.classList.toggle("selected");
+			}
+
+			fetch("data/rota.csv")
+    				.then(response => response.text())
+    				.then(text => {
+
+        				const firstLine = text.split("\n")[0];
+        				const firstCell = firstLine.split(",")[0];
+
+        				document.getElementById("lastUpdated").textContent =
+            					firstCell;
+
+    			})
+			.catch(error => {
+
+        			document.getElementById("lastUpdated").textContent =
+            				"Unable to load rota";
+
+        			console.log(error);
+
+    			});
+
+		</script>
+
+	</body>
+
+</html>
