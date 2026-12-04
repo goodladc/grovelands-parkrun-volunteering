@@ -110,9 +110,14 @@
     						const option =
         						document.createElement("option");
 
-    						option.textContent = cells[i];
+    						if (cells[i].trim() !== "") {
 
-    						dropdown.appendChild(option);
+    							option.textContent = cells[i];
+
+    							dropdown.appendChild(option);
+
+						}
+
 					}
 
         				document.getElementById("lastUpdated").textContent =
