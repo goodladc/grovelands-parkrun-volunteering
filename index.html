@@ -112,21 +112,16 @@
     				const column =
         				rotaData[0].indexOf(selectedDate);
 
-    				let count = 0;
+    				let output = "";
 
-    				for (let row = 1; row < rotaData.length; row++) {
+				for (let i = 0; i < ROLES.length; i++) {
 
-        				if (rotaData[row][0] === ROLES[3].name) {
+    					output += ROLES[i].name + "<br>";
 
-            					if (rotaData[row][column].trim() !== "") {
+				}
 
-                					count++;
-
-            					}
-        				}
-    				}
-
-    				console.log(count);
+				document.getElementById("rolesArea").innerHTML =
+    					output;
 			
 			}
 
