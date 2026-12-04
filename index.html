@@ -101,8 +101,22 @@
     				const column =
         				rotaData[0].indexOf(selectedDate);
 
-    				console.log(column);
+    				let count = 0;
 
+    				for (let row = 1; row < rotaData.length; row++) {
+
+        				if (rotaData[row][0] === "Barcode Scanning") {
+
+            					if (rotaData[row][column].trim() !== "") {
+
+                					count++;
+
+            					}
+        				}
+    				}
+
+    				console.log(count);
+			
 			}
 
 			fetch("data/rota.csv")
