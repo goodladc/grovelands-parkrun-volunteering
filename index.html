@@ -147,11 +147,11 @@
 
         					if (rotaData[row][0] === ROLES[i].name) {
 
-            						if (rotaData[row][column].trim() !== "") {
+            					if (rotaData[row][column].trim() !== "") {
 
-                						count++;
+                					count++;
 
-            						}
+            					}
 
         					}
 
@@ -173,7 +173,6 @@
 
 						}
 					}
-				}
 
 				// Display the results on the page
 				document.getElementById("rolesArea").innerHTML =
@@ -195,6 +194,7 @@
         				const firstCell = firstLine.split(",")[0];
 
 					const cells = firstLine.split(",");
+					console.log(cells);
 					const dropdown =
     						document.getElementById("eventDate");
 
