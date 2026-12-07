@@ -157,8 +157,11 @@
 
     					}
 
-    					output += ROLES[i].name + ": " +
-							(ROLES[i].people - count) +
+    					let vacancies =
+							ROLES[i].people - count;
+						
+						output += ROLES[i].name + ": " +
+							vacancies +
 							"<br>";
 
 				}
