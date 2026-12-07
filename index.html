@@ -160,10 +160,13 @@
     					let vacancies =
 							ROLES[i].people - count;
 						
-						output += ROLES[i].name + ": " +
+						if (vacancies > 0) {
+
+							output += ROLES[i].name + ": " +
 							vacancies +
 							"<br>";
 
+}
 				}
 
 				// Display the results on the page
