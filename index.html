@@ -131,19 +131,18 @@
 
 				}
 
-    				// Find the CSV column corresponding to the selected date
+    			// Find the CSV column corresponding to the selected date
 				const column =
         				rotaData[0].indexOf(selectedDate);
 
     			let output = "";
+				let hasVacancies = false;
 
 				// Loop through every role in roles.js
 				for (let i = 0; i < ROLES.length; i++) {
 
     				let count = 0;
-					
-					let rosterFull = 1
-					
+										
     				// Count volunteers assigned to this role
 					for (let row = 1; row < rotaData.length; row++) {
 
@@ -164,9 +163,8 @@
 							ROLES[i].people - count;
 
 						if (vacancies > 0) {
-						
-							let rosterFull = 0
-							
+							hasVacancies = true;
+													
 							let buttonText;
 
 							if (vacancies === 1) {
@@ -190,13 +188,13 @@
 					}
 
 				// Display the results on the page
-				if (rosterFull == 0) {
+				if (hasVacancies) {
 					document.getElementById("rolesArea").innerHTML = 
 						'<p class="roster-message">Please select your preferences:</p>' + output;
 				} else {
 					document.getElementById("rolesArea").innerHTML = 
 						'<p class="roster-message">The roster is full!</p>';
-}
+				}
 
 			}
 
