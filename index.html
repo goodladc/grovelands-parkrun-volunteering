@@ -142,7 +142,7 @@
 
     					let count = 0;
 
-    					// Count volunteers assigned to this role
+    				// Count volunteers assigned to this role
 					for (let row = 1; row < rotaData.length; row++) {
 
         					if (rotaData[row][0] === ROLES[i].name) {
@@ -157,16 +157,22 @@
 
     					}
 
-    					let vacancies =
+    					// include only roles with vacancies
+						let vacancies =
 							ROLES[i].people - count;
 						
-						if (vacancies > 0) {
+						if (vacancies === 1) {
 
-							output += ROLES[i].name + ": " +
-							vacancies +
+							output += ROLES[i].name + "<br>";
+
+						} else {
+
+							output += ROLES[i].name +
+							" x" + vacancies +
 							"<br>";
 
-}
+						}
+					}
 				}
 
 				// Display the results on the page
