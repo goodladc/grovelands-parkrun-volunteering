@@ -160,18 +160,23 @@
     					// include only roles with vacancies
 						let vacancies =
 							ROLES[i].people - count;
-						
-						if (vacancies === 1) {
 
-							output += ROLES[i].name + "<br>";
+						if (vacancies > 0) {
 
-						} else {
+							if (vacancies === 1) {
 
-							output += ROLES[i].name +
-							" x" + vacancies +
-							"<br>";
+								output += ROLES[i].name + "<br>";
+
+							} else {
+
+								output += ROLES[i].name +
+								" x" + vacancies +
+								"<br>";
+
+							}
 
 						}
+						
 					}
 
 				// Display the results on the page
