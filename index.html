@@ -135,13 +135,15 @@
 				const column =
         				rotaData[0].indexOf(selectedDate);
 
-    				let output = "";
+    			let output = "";
 
 				// Loop through every role in roles.js
 				for (let i = 0; i < ROLES.length; i++) {
 
-    					let count = 0;
-
+    				let count = 0;
+					
+					let rosterFull = 1
+					
     				// Count volunteers assigned to this role
 					for (let row = 1; row < rotaData.length; row++) {
 
@@ -162,7 +164,9 @@
 							ROLES[i].people - count;
 
 						if (vacancies > 0) {
-
+						
+							let rosterFull = 0
+							
 							let buttonText;
 
 							if (vacancies === 1) {
@@ -186,9 +190,18 @@
 					}
 
 				// Display the results on the page
-				document.getElementById("rolesArea").innerHTML =
+				if (rosterFull == 0) {
+				
+					document.getElementById("rolesArea").innerHTML =
     					output;
-		
+
+				} else {
+
+					document.getElementById("rolesArea").innerHTML =
+						<p>The roster is full!</p>
+
+				}
+
 			}
 
 			// Load the roster CSV when the page opens
