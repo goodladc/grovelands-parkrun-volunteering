@@ -96,18 +96,33 @@
 
 		<script>
 
+			/*
+			Page workflow
+
+			1. Load rota.csv
+			2. Populate event dropdown
+			3. User selects a date
+			4. Count assigned volunteers
+			5. Calculate vacancies
+			6. Display available roles
+			7. Submit volunteer request
+			*/
+
 			let rotaData = [];
 
+			// Toggle a role button on/off when it is tapped
 			function toggleButton(button) {
     				button.classList.toggle("selected");
 			}
 
+			// Update the displayed roles when the selected event changes
 			function updateRoles() {
 
 				const selectedDate =
         				document.getElementById("eventDate").value;
 
 
+				// If no event is selected, clear the roles area
 				if (selectedDate === "") {
 
     					document.getElementById("rolesArea").innerHTML = "";
@@ -116,16 +131,19 @@
 
 				}
 
-    				const column =
+    				// Find the CSV column corresponding to the selected date
+				const column =
         				rotaData[0].indexOf(selectedDate);
 
     				let output = "";
 
+				// Loop through every role in roles.js
 				for (let i = 0; i < ROLES.length; i++) {
 
     					let count = 0;
 
-    					for (let row = 1; row < rotaData.length; row++) {
+    					// Count volunteers assigned to this role
+					for (let row = 1; row < rotaData.length; row++) {
 
         					if (rotaData[row][0] === ROLES[i].name) {
 
@@ -139,22 +157,28 @@
 
     					}
 
-    					output += ROLES[i].name + ": " + count + "<br>";
+    					output += ROLES[i].name + ": " +
+							(ROLES[i].people - count) +
+							"<br>";
 
 				}
 
+				// Display the results on the page
 				document.getElementById("rolesArea").innerHTML =
     					output;
 		
 			}
 
+			// Load the roster CSV when the page opens
 			fetch("data/rota.csv")
     				.then(response => response.text())
     				.then(text => {
 
-        				rotaData = text.split("\n")
+        				// Store the whole CSV in memory for later use
+					rotaData = text.split("\n")
                    				.map(row => row.split(","));
 
+					// Read the first row of the CSV
 					const firstLine = text.split("\n")[0];
         				const firstCell = firstLine.split(",")[0];
 
@@ -162,6 +186,7 @@
 					const dropdown =
     						document.getElementById("eventDate");
 
+ 					// Add the default dropdown option
 					const option =
     						document.createElement("option");
 
@@ -170,9 +195,10 @@
 
 					dropdown.appendChild(option);
 
+					// Add event dates from the CSV to the dropdown
 					for (let i = 1; i < cells.length; i++) {
 
-    						const option =
+						const option =
         						document.createElement("option");
 
     						if (cells[i].trim() !== "") {
@@ -185,10 +211,12 @@
 
 					}
 
+					// Run updateRoles whenever the selected date changes
 					document.getElementById("eventDate")
         					.addEventListener("change", updateRoles);
 
-        				document.getElementById("lastUpdated").textContent =
+        				// Display the update timestamp in the footer
+					document.getElementById("lastUpdated").textContent =
             					firstCell;
 
     			})
