@@ -191,16 +191,12 @@
 
 				// Display the results on the page
 				if (rosterFull == 0) {
-				
-					document.getElementById("rolesArea").innerHTML =
-    					output;
-
+					document.getElementById("rolesArea").innerHTML = 
+						'<p class="roster-message">Please select your preferences:</p>' + output;
 				} else {
-
-					document.getElementById("rolesArea").innerHTML =
-						<p>The roster is full.</p>
-
-				}
+					document.getElementById("rolesArea").innerHTML = 
+						'<p class="roster-message">The roster is full!</p>';
+}
 
 			}
 
