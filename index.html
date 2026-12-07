@@ -163,17 +163,23 @@
 
 						if (vacancies > 0) {
 
+							let buttonText;
+
 							if (vacancies === 1) {
 
-								output += ROLES[i].name + "<br>";
+								buttonText = ROLES[i].name;
 
 							} else {
 
-								output += ROLES[i].name +
-								" x" + vacancies +
-								"<br>";
+								buttonText = ROLES[i].name +
+											 " x" + vacancies;
 
 							}
+
+							output +=
+								'<button onclick="toggleButton(this)">' +
+								buttonText +
+								'</button>';
 
 						}
 						
