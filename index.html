@@ -137,7 +137,7 @@
         				rotaData[0].indexOf(selectedDate);
 
     			let output = "";
-				let hasVacancies = false;
+				let msg = '<p class="roster-message">The roster is full!</p>';
 
 				// Loop through every role in roles.js
 				for (let i = 0; i < ROLES.length; i++) {
@@ -164,8 +164,10 @@
 							ROLES[i].people - count;
 
 						if (vacancies > 0) {
-							hasVacancies = true;
-													
+							;
+							
+							let msg = '<p class="roster-message"><strong>Please select your preferred role(s):</strong></p>';
+							
 							let buttonText;
 
 							if (vacancies === 1) {
@@ -189,13 +191,8 @@
 					}
 
 				// Display the results on the page
-				if (hasVacancies) {
-					document.getElementById("rolesArea").innerHTML = 
-						'<p class="roster-message"><strong>Please select your preferred role(s):</strong></p>' + output;
-				} else {
-					document.getElementById("rolesArea").innerHTML = 
-						'<p class="roster-message">The roster is full!</p>';
-				}
+				document.getElementById("rolesArea").innerHTML = 
+						msg + output;
 
 			}
 
