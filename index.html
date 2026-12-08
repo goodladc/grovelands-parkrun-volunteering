@@ -73,7 +73,7 @@
 		<div id="submitArea">
 
     			<button id="submitButton"
-					style="width: 150px; margin-top: 15px;">
+					style="display:none; width: 150px; margin-top: 15px;">
 					<strong>SUBMIT</strong>
 				</button>
 				
@@ -123,7 +123,19 @@
 							"#rolesArea button.selected"
 						);
 						
-					console.log(selectedButtons.length);
+					if (selectedButtons.length > 0) {
+
+						document.getElementById(
+							"submitButton"
+						).style.display = "block";
+
+					} else {
+
+						document.getElementById(
+							"submitButton"
+						).style.display = "none";
+
+					}
 					
 			}
 
