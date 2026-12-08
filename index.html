@@ -108,7 +108,8 @@
 
 		<div id="submitArea">
 
-    		<button id="submitButton">
+    		<button id="submitButton"
+				onclick="submitRequest()">
 				SUBMIT
 			</button>
 				
@@ -291,6 +292,12 @@
 					"parkrunId",
 					document.getElementById("parkrunId").value
 				);
+
+			}
+			
+			function submitRequest() {
+
+				alert("Submit clicked");
 
 			}
 
