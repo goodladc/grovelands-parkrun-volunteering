@@ -257,8 +257,14 @@
 				}
 
 				// Display the results on the page
+				document.getElementById("idArea")
+					.style.display = "none";
+
+				document.getElementById("submitButton")
+					.style.display = "none";
+		
 				document.getElementById("rolesArea").innerHTML = 
-						msg + output;
+					msg + output;
 
 			}
 			
