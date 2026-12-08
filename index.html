@@ -354,9 +354,8 @@
 			fetch("data/rota.csv")
     			.then(response => {
 
-					console.log(
-						response.headers.get("last-modified")
-					);
+					// Possible future replacement for A1 timestamp
+					console.log(response.headers.get("last-modified"));
 
 					return response.text();
 
