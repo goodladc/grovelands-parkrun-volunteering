@@ -61,8 +61,8 @@
 	<body>
 
 		<img src="data/header_logo.png"
-     			alt="Volunteer Roster Checker"
-     			style="width:100%; max-width:400px; height:auto;">
+     		alt="Volunteer Roster Checker"
+     		style="width:100%; max-width:400px; height:auto;">
 
 		<p style="font-size: 24px;">
 			<strong>
@@ -78,11 +78,24 @@
 
 		<div id="rolesArea"></div>
 
+		<div id="idArea" style="display:none;">
+
+			<p>
+				<strong>parkrun ID (optional)</strong>
+			</p>
+
+			<input
+				type="text"
+				id="parkrunId"
+				placeholder="A1234567">
+
+			</div>
+
 		<div id="submitArea">
 
-    			<button id="submitButton">
-					SUBMIT
-				</button>
+    		<button id="submitButton">
+				SUBMIT
+			</button>
 				
 		</div>
 
@@ -90,15 +103,15 @@
         		
 			<a href="https://www.youtube.com/playlist?list=PLoeMsRMBXw6vHDQfMpx4WNX3vP0ag7Kww">
 			<img src="data/video_logo.png"
-     				alt="How-To Videos"
-     				style="max-width:150px; height:auto;">
+     			alt="How-To Videos"
+     			style="max-width:150px; height:auto;">
 			</a>
 
 			<p id="lastUpdated">Loading roster information...</p>
 
 			<p>
-        			Any questions, please email
-        			<a href="mailto:grovelands@parkrun.com">grovelands@parkrun.com</a>
+        		Any questions, please email
+        		<a href="mailto:grovelands@parkrun.com">grovelands@parkrun.com</a>
 			</p>
 
     	</footer>
@@ -123,26 +136,26 @@
 
 			// Toggle a role button on/off when it is tapped
 			function toggleButton(button) {
-    				button.classList.toggle("selected");
+    			button.classList.toggle("selected");
 					
-					const selectedButtons =
-						document.querySelectorAll(
-							"#rolesArea button.selected"
-						);
+				const selectedButtons =
+					document.querySelectorAll(
+						"#rolesArea button.selected"
+					);
 						
-					if (selectedButtons.length > 0) {
+				if (selectedButtons.length > 0) {
 
-						document.getElementById(
-							"submitButton"
-						).style.display = "block";
+					document.getElementById(
+						"submitButton"
+					).style.display = "block";
 
-					} else {
+				} else {
 
-						document.getElementById(
-							"submitButton"
-						).style.display = "none";
+					document.getElementById(
+						"submitButton"
+					).style.display = "none";
 
-					}
+				}
 					
 			}
 
@@ -150,21 +163,21 @@
 			function updateRoles() {
 
 				const selectedDate =
-        				document.getElementById("eventDate").value;
+        			document.getElementById("eventDate").value;
 
 
 				// If no event is selected, clear the roles area
 				if (selectedDate === "") {
 
-    					document.getElementById("rolesArea").innerHTML = "";
+    				document.getElementById("rolesArea").innerHTML = "";
 
-    					return;
+    				return;
 
 				}
 
     			// Find the CSV column corresponding to the selected date
 				const column =
-        				rotaData[0].indexOf(selectedDate);
+        			rotaData[0].indexOf(selectedDate);
 
     			let output = "";
 				let msg = '<p>The roster is full!</p>';
@@ -177,48 +190,48 @@
     				// Count volunteers assigned to this role
 					for (let row = 1; row < rotaData.length; row++) {
 
-        					if (rotaData[row][0] === ROLES[i].name) {
+        				if (rotaData[row][0] === ROLES[i].name) {
 
-            					if (rotaData[row][column].trim() !== "") {
+            				if (rotaData[row][column].trim() !== "") {
 
-                					count++;
+                				count++;
 
-            					}
+            				}
 
-        					}
+        				}
 
-    					}
+    				}
 
-    					// include only roles with vacancies
-						let vacancies =
-							ROLES[i].people - count;
+    				// include only roles with vacancies
+					let vacancies =
+						ROLES[i].people - count;
 
-						if (vacancies > 0) {
-							;
+					if (vacancies > 0) {
+						;
 							
-							msg = '<p><strong>Please select your preferred role(s):</strong></p>';
+						msg = '<p><strong>Please select your preferred role(s):</strong></p>';
 							
-							let buttonText;
+						let buttonText;
 
-							if (vacancies === 1) {
+						if (vacancies === 1) {
 
-								buttonText = ROLES[i].name;
+							buttonText = ROLES[i].name;
 
-							} else {
+						} else {
 
-								buttonText = ROLES[i].name +
-											 " x" + vacancies;
-
-							}
-
-							output +=
-								'<button onclick="toggleButton(this)">' +
-								buttonText +
-								'</button>';
+							buttonText = ROLES[i].name +
+								" x" + vacancies;
 
 						}
-						
+
+						output +=
+							'<button onclick="toggleButton(this)">' +
+							buttonText +
+							'</button>';
+
 					}
+						
+				}
 
 				// Display the results on the page
 				document.getElementById("rolesArea").innerHTML = 
@@ -228,64 +241,65 @@
 
 			// Load the roster CSV when the page opens
 			fetch("data/rota.csv")
-    				.then(response => response.text())
-    				.then(text => {
+    			.then(response => response.text())
+    			.then(text => {
 
-        				// Store the whole CSV in memory for later use
-					rotaData = text.split("\n")
-                   				.map(row => row.split(","));
+				// Store the whole CSV in memory for later use
+				rotaData = text.split("\n")
+					.map(row => row.split(","));
 
-					// Read the first row of the CSV
-					const firstLine = text.split("\n")[0];
-        				const firstCell = firstLine.split(",")[0];
+				// Read the first row of the CSV
+				const firstLine = text.split("\n")[0];
+				const firstCell = firstLine.split(",")[0];
 
-					const cells = firstLine.split(",");
+				const cells = firstLine.split(",");
 					console.log(cells);
-					const dropdown =
-    						document.getElementById("eventDate");
 
- 					// Add the default dropdown option
+				const dropdown =
+					document.getElementById("eventDate");
+
+				// Add the default dropdown option
+				const option =
+					document.createElement("option");
+
+				option.textContent = "Select an event";
+				option.value = "";
+
+				dropdown.appendChild(option);
+
+				// Add event dates from the CSV to the dropdown
+				for (let i = 1; i < cells.length; i++) {
+
 					const option =
-    						document.createElement("option");
+						document.createElement("option");
 
-					option.textContent = "Select an event";
-					option.value = "";
+					if (cells[i].trim() !== "") {
 
-					dropdown.appendChild(option);
+						option.textContent = cells[i];
 
-					// Add event dates from the CSV to the dropdown
-					for (let i = 1; i < cells.length; i++) {
-
-						const option =
-        						document.createElement("option");
-
-    						if (cells[i].trim() !== "") {
-
-    							option.textContent = cells[i];
-
-    							dropdown.appendChild(option);
-
-						}
+						dropdown.appendChild(option);
 
 					}
 
-					// Run updateRoles whenever the selected date changes
-					document.getElementById("eventDate")
-        					.addEventListener("change", updateRoles);
+				}
 
-        				// Display the update timestamp in the footer
+				// Run updateRoles whenever the selected date changes
+				document.getElementById("eventDate")
+					.addEventListener("change", updateRoles);
+
+				// Display the update timestamp in the footer
 					document.getElementById("lastUpdated").textContent =
-            					firstCell;
+						firstCell;
 
-    			})
+    		})
 			.catch(error => {
 
-        			document.getElementById("lastUpdated").textContent =
-            				"Unable to load rota";
+        		document.getElementById("lastUpdated").textContent =
+            		"Unable to load rota";
 
-        			console.log(error);
+        		console.log(error);
 
-    			});
+    		});
 
 		</script>
 
