@@ -102,7 +102,7 @@
 				type="text"
 				id="parkrunId"
 				placeholder="A1234567"
-				onblur="formatParkrunId()">
+				onblur="formatParkrunId(); saveParkrunId();">
 				
 		</div>
 
@@ -278,6 +278,15 @@
 				}
 
 			}
+			
+			function saveParkrunId() {
+
+				localStorage.setItem(
+					"parkrunId",
+					document.getElementById("parkrunId").value
+				);
+
+			}
 
 			// Load the roster CSV when the page opens
 			fetch("data/rota.csv")
@@ -320,6 +329,16 @@
 						dropdown.appendChild(option);
 
 					}
+
+				}
+				
+				const savedId =
+					localStorage.getItem("parkrunId");
+
+				if (savedId !== null) {
+
+					document.getElementById("parkrunId").value =
+						savedId;
 
 				}
 
