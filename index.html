@@ -312,10 +312,13 @@
 
 				selectedButtons.forEach(button => {
 
-					roles += "- " +
-							 button.textContent +
-							 "\n";
+					let roleName =
+						button.textContent.split(" x")[0];
 
+					roles += "- " +
+						roleName +
+					"\n";
+					
 				});
 
 				const recipient =
