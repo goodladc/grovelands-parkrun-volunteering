@@ -72,8 +72,11 @@
 
 		<div id="submitArea">
 
-    			<button style="width: 150px; margin-top: 15px;"><strong>SUBMIT</strong></button>
-
+    			<button id="submitButton"
+					style="width: 150px; margin-top: 15px;">
+					<strong>SUBMIT</strong>
+				</button>
+				
 		</div>
 
 		<footer>
@@ -114,6 +117,12 @@
 			// Toggle a role button on/off when it is tapped
 			function toggleButton(button) {
     				button.classList.toggle("selected");
+					
+					const selectedButtons =
+						document.querySelectorAll(
+							"#rolesArea button.selected"
+						);
+					
 			}
 
 			// Update the displayed roles when the selected event changes
