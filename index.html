@@ -98,7 +98,7 @@
 				id="parkrunId"
 				placeholder="A1234567">
 
-			</div>
+		</div>
 
 		<div id="submitArea">
 
@@ -155,10 +155,18 @@
 				if (selectedButtons.length > 0) {
 
 					document.getElementById(
+						"idArea"
+					).style.display = "block";
+
+					document.getElementById(
 						"submitButton"
 					).style.display = "block";
 
 				} else {
+
+					document.getElementById(
+						"idArea"
+					).style.display = "none";
 
 					document.getElementById(
 						"submitButton"
