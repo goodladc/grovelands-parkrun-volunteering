@@ -297,10 +297,54 @@
 			
 			function submitRequest() {
 
-				alert("Submit clicked");
+				const selectedDate =
+					document.getElementById("eventDate").value;
+
+				const selectedButtons =
+					document.querySelectorAll(
+						"#rolesArea button.selected"
+					);
+
+				const parkrunId =
+					document.getElementById("parkrunId").value;
+
+				let roles = "";
+
+				selectedButtons.forEach(button => {
+
+					roles += "- " +
+							 button.textContent +
+							 "\n";
+
+				});
+
+				const recipient =
+					"speedy.chris@yahoo.co.uk";
+
+				const subject =
+					"Volunteer request for " +
+					selectedDate;
+
+				const body =
+					"Hello,\n\n" +
+					"I would like to volunteer at Grovelands parkrun on " +
+					selectedDate +
+					".\n\n" +
+					"Preferred role(s):\n\n" +
+					roles +
+					"\n" +
+					"parkrun ID:\n" +
+					parkrunId;
+
+				window.location.href =
+					"mailto:" + recipient +
+					"?subject=" +
+					encodeURIComponent(subject) +
+					"&body=" +
+					encodeURIComponent(body);
 
 			}
-
+			
 			// Load the roster CSV when the page opens
 			fetch("data/rota.csv")
     			.then(response => response.text())
