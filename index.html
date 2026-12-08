@@ -352,7 +352,17 @@
 			
 			// Load the roster CSV when the page opens
 			fetch("data/rota.csv")
-    			.then(response => response.text())
+    			.then(response => {
+
+					console.log(
+						response.headers.get("last-modified")
+					);
+
+					return response.text();
+
+				})
+				
+				//.then(response => response.text())
     			.then(text => {
 
 				// Store the whole CSV in memory for later use
