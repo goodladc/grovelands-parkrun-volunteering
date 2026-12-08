@@ -94,14 +94,15 @@
 		<div id="idArea" style="display:none;">
 
 			<p>
-				<strong>parkrun ID (optional)</strong>
+				<strong>parkrun ID (helpful, if known)</strong>
 			</p>
 
 			<input
 				type="text"
 				id="parkrunId"
-				placeholder="A1234567">
-
+				placeholder="A1234567"
+				onblur="formatParkrunId()">
+				
 		</div>
 
 		<div id="submitArea">
@@ -257,6 +258,23 @@
 				// Display the results on the page
 				document.getElementById("rolesArea").innerHTML = 
 						msg + output;
+
+			}
+			
+			function formatParkrunId() {
+
+				const idBox =
+					document.getElementById("parkrunId");
+
+				let id =
+					idBox.value.trim();
+
+				if (id !== "" &&
+					id.charAt(0).toUpperCase() !== "A") {
+
+					idBox.value = "A" + id;
+
+				}
 
 			}
 
