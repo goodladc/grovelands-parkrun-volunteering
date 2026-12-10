@@ -388,6 +388,8 @@
 				dropdown.appendChild(option);
 				
 				const today = new Date();
+				
+				today.setDate(today.getDate() + 2);
 
 				const todayString =
 					today.toLocaleDateString(
@@ -399,8 +401,6 @@
 						}
 					).replace(/ /g, "-");
 					
-				console.log(todayString);
-
 				// Add event dates from the CSV to the dropdown
 				for (let i = 1; i < cells.length; i++) {
 
@@ -414,7 +414,6 @@
 						eventDate !== todayString
 					) {
 					
-						console.log(cells[i]);
 						option.textContent = eventDate;
 
 						dropdown.appendChild(option);
