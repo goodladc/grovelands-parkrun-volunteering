@@ -373,7 +373,6 @@
 				const firstCell = firstLine.split(",")[0];
 
 				const cells = firstLine.split(",");
-					console.log(cells);
 
 				const dropdown =
 					document.getElementById("eventDate");
@@ -389,8 +388,6 @@
 				
 				const today = new Date();
 				
-				today.setDate(today.getDate() + 2);
-
 				const todayString =
 					today.toLocaleDateString(
 						"en-GB",
