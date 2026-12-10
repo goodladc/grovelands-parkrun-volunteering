@@ -355,15 +355,23 @@
     			.then(response => {
 
 					// Possible future replacement for A1 timestamp
-					console.log(response.headers.get("last-modified"));
+					const lastModified =
+						response.headers.get("last-modified");
 
-					return response.text();
-
+					return response.text().then(text => ({
+						text,
+						lastModified
+					}));
+					
 				})
 				
 				//.then(response => response.text())
-    			.then(text => {
+				.then(data => {
 
+					const text = data.text;
+					const lastModified =
+						data.lastModified;
+						
 				// Store the whole CSV in memory for later use
 				rotaData = text.split("\n")
 					.map(row => row.split(","));
@@ -434,9 +442,23 @@
 					.addEventListener("change", updateRoles);
 
 				// Display the update timestamp in the footer
-					document.getElementById("lastUpdated").textContent =
-						firstCell;
+				if (
+					firstCell.trim() !== "" &&
+					firstCell.startsWith("Rota last updated:")
+				) {
 
+					document.getElementById("lastUpdated")
+						.textContent = firstCell;
+
+				} else {
+
+					document.getElementById("lastUpdated")
+						.textContent =
+							"Rota published: " +
+							lastModified;
+
+				}
+				
     		})
 			.catch(error => {
 
