@@ -193,12 +193,18 @@
 				// If no event is selected, clear the roles area
 				if (selectedDate === "") {
 
-    				document.getElementById("rolesArea").innerHTML = "";
+					document.getElementById("rolesArea").innerHTML = "";
 
-    				return;
+					document.getElementById("idArea")
+						.style.display = "none";
+
+					document.getElementById("submitButton")
+						.style.display = "none";
+
+					return;
 
 				}
-
+				
     			// Find the CSV column corresponding to the selected date
 				const column =
         			rotaData[0].indexOf(selectedDate);
