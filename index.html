@@ -386,16 +386,36 @@
 				option.value = "";
 
 				dropdown.appendChild(option);
+				
+				const today = new Date();
+
+				const todayString =
+					today.toLocaleDateString(
+						"en-GB",
+						{
+							day: "2-digit",
+							month: "short",
+							year: "2-digit"
+						}
+					).replace(/ /g, "-");
+					
+				console.log(todayString);
 
 				// Add event dates from the CSV to the dropdown
 				for (let i = 1; i < cells.length; i++) {
 
+				    const eventDate = cells[i];
+
 					const option =
 						document.createElement("option");
 
-					if (cells[i].trim() !== "") {
-
-						option.textContent = cells[i];
+					if (
+						eventDate.trim() !== "" &&
+						eventDate !== todayString
+					) {
+					
+						console.log(cells[i]);
+						option.textContent = eventDate;
 
 						dropdown.appendChild(option);
 
