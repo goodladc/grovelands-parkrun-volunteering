@@ -210,8 +210,10 @@
 				console.log("Header row:", rotaData[0]);
 				
 				const column =
-        			rotaData[0].indexOf(selectedDate);
-
+					rotaData[0].findIndex(
+						date => date.trim() === selectedDate
+					);
+					
 				console.log(selectedDate,column);
 				
     			let output = "";
