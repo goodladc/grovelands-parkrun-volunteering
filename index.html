@@ -415,8 +415,6 @@
 						}
 				);
 				
-console.log("Today =", todayString);
-				
 				// Add event dates from the CSV to the dropdown
 				for (let i = 1; i < cells.length; i++) {
 
@@ -425,8 +423,6 @@ console.log("Today =", todayString);
 					const option =
 						document.createElement("option");
 
-console.log("Event =", eventDate);					
-					
 					if (
 						eventDate.trim() !== "" &&
 						eventDate !== todayString
